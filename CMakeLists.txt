@@ -3,7 +3,6 @@ project(rplidar_ros)
 
 set(RPLIDAR_SDK_PATH "./sdk/")
 set(CMAKE_BUILD_TYPE "Release")
-set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
 
 FILE(GLOB RPLIDAR_SDK_SRC 
   "${RPLIDAR_SDK_PATH}/src/arch/linux/*.cpp"
@@ -32,6 +31,14 @@ target_link_libraries(rplidarNode ${catkin_LIBRARIES})
 
 add_executable(rplidarNodeClient src/client.cpp)
 target_link_libraries(rplidarNodeClient ${catkin_LIBRARIES})
+
+# Require at least C++11 without downgrading the compiler or the ROS dependencies.
+if(CMAKE_VERSION VERSION_LESS 3.8)
+  set(CMAKE_CXX_FLAGS "-std=c++11 ${CMAKE_CXX_FLAGS}")
+else()
+  target_compile_features(rplidarNode PRIVATE cxx_std_11)
+  target_compile_features(rplidarNodeClient PRIVATE cxx_std_11)
+endif()
 
 install(TARGETS rplidarNode rplidarNodeClient
   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
