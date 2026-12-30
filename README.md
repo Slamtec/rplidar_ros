@@ -170,11 +170,31 @@ The command for RPLIDAR T1 is :
 ros2 launch rplidar_ros view_rplidar_t1_launch.py
 ```
 
-The command for RPLIDAR C1 is :
+### RPLIDAR C1
+
+Run the driver alone on a machine without a display, or use the second
+command to start the same driver with RViz2. Run only one at a time.
 
 ```bash
+ros2 launch rplidar_ros rplidar_c1_launch.py
 ros2 launch rplidar_ros view_rplidar_c1_launch.py
 ```
+
+Both commands use `/dev/ttyUSB0`, 460800 baud, `Standard` mode, 10 Hz,
+angle compensation, the `laser` frame and the `scan` topic by default.
+The C1 accepts a requested [scan frequency of 8–12 Hz](https://www.slamtec.com/en/c1/spec).
+With `auto_standby:=true`, scanning starts when a subscriber connects.
+
+```bash
+ros2 launch rplidar_ros rplidar_c1_launch.py serial_port:=/dev/ttyUSB1 scan_frequency:=10.0 auto_standby:=true
+# In another terminal with the same workspace sourced
+ros2 topic hz /scan
+```
+
+If a binary package predates the C1 launch files, build this branch in
+a workspace and source its `install/setup.bash`. Check that
+`ros2 pkg prefix rplidar_ros` points to that workspace. Use
+`ros2 launch rplidar_ros rplidar_c1_launch.py --show-args` to list the options.
 
 Notice: different lidar use different serial_baudrate.
 

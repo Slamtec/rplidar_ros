@@ -3,7 +3,7 @@
   <name>rplidar_ros</name>
   <version>2.1.4</version>
   <description>
-    The rplidar ros package, support rplidar A1/A2/A3/S1/S2/S3/T1
+    ROS 2 driver for RPLIDAR A1/A2/A3/C1/S1/S2/S2E/S3/T1
   </description>
 
   <maintainer email="deyou.wang@slamtec.com">Wang DeYou</maintainer>
@@ -24,6 +24,10 @@
   <exec_depend>sensor_msgs</exec_depend>
   <exec_depend>std_srvs</exec_depend>
   <exec_depend>rclcpp_components</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
