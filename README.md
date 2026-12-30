@@ -58,7 +58,7 @@ SLAMTEC LIDAR Tutorial: <https://github.com/robopeak/rplidar_ros/wiki>
    git clone -b ros2 https://github.com/Slamtec/rplidar_ros.git
    ```
 
-2. Build rpidar_ros package
+2. Build rplidar_ros package
 
    From the root of your workspace (ros2_ws), you can now build rplidar_ros package using the command:
 
@@ -96,7 +96,7 @@ SLAMTEC LIDAR Tutorial: <https://github.com/robopeak/rplidar_ros/wiki>
    But a better way is to create a udev rule:
 
    ```bash
-   cd src/rpldiar_ros/
+   cd src/rplidar_ros/
    source scripts/create_udev_rules.sh
    ```
 
