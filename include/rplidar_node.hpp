@@ -126,7 +126,7 @@ private:
   double max_distance = 8.0f;
   double angle_min = deg_2_rad(0);
   double angle_max = deg_2_rad(359);
-  const float min_distance = 0.15f;
+  const float min_distance = 0.05f;
   /* State */
   bool m_running = false;
 };
