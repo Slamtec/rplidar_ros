@@ -81,7 +81,7 @@ void publish_scan(ros::Publisher *pub,
 
     scan_msg.scan_time = scan_time;
     scan_msg.time_increment = scan_time / (double)(node_count-1);
-    scan_msg.range_min = 0.15;
+    scan_msg.range_min = 0.05f;
     scan_msg.range_max = max_distance;//8.0;
 
     scan_msg.intensities.resize(node_count);
